@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  Конфиг ссылок (дублируется в README.md). При замене обновить все href ниже.
+  messenger:        https://soufos.ru
+  github_web:       https://github.com/terrentii/vsc_web
+  github_desktop:   https://github.com/terrentii/vsc_desktop
+  github_android:   https://github.com/terrentii/vsc_mobile
+  releases_desktop: https://github.com/terrentii/vsc_desktop/releases/latest
+  releases_android: https://github.com/terrentii/vsc_mobile/releases/latest
+  license:          https://github.com/terrentii/vsc_web/blob/main/LICENSE.md
+-->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МЫС — анонимный мессенджер с открытым кодом</title>
+  <meta name="description" content="МЫС — анонимный мессенджер с открытым исходным кодом. Комнаты на сервере или канал 1:1 по секретной фразе со сквозным шифрованием. Веб, Linux, Windows, macOS, Android.">
+  <meta name="robots" content="index,follow">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="МЫС — анонимный мессенджер с открытым кодом">
+  <meta property="og:description" content="Комнаты на сервере или канал 1:1 по секретной фразе со сквозным шифрованием. Веб, десктоп и Android.">
+  <meta property="og:url" content="https://about.soufos.ru/">
+  <meta property="og:locale" content="ru_RU">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="logo" href="#top" aria-label="МЫС — в начало">МЫС</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#modes">Режимы</a>
+        <a href="#security">Защита</a>
+        <a href="#download">Скачать</a>
+        <a href="#code">Код</a>
+      </nav>
+      <div class="top__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10a5 5 0 0 1 0-10z" fill="currentColor"/></svg>
+        </button>
+        <a class="btn btn--sm btn--primary" href="https://soufos.ru">Открыть мессенджер</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="label">Открытый исходный код</p>
+        <h1 id="hero-title">Анонимный мессенджер с открытым кодом</h1>
+        <p class="lead">Пишите в комнаты на сервере или напрямую — по общей секретной фразе, со сквозным шифрованием.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://soufos.ru">Открыть в браузере</a>
+          <a class="btn" href="#download">Скачать</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <p class="label">01</p>
+        <h2 id="modes-title">Режимы</h2>
+        <div class="grid grid--2">
+          <article class="card">
+            <p class="label">Аккаунт</p>
+            <h3>Центр</h3>
+            <p>Комнаты и диалоги, синхронизация между вебом, десктопом и телефоном. Тексты сообщений хранятся на сервере в зашифрованном виде.</p>
+            <p>Без регистрации — анонимный номер <code>AnonN</code> и открытые комнаты. Закрытые комнаты доступны только участникам.</p>
+          </article>
+          <article class="card">
+            <p class="label">Без аккаунта</p>
+            <h3>P2P</h3>
+            <p>Двое вводят одну секретную фразу и получают канал 1:1 со сквозным шифрованием. Сервер видит только идентификатор комнаты и шифротекст.</p>
+            <p>Без сервера — напрямую через WebRTC или через mesh-сеть соседних устройств (на Android — Bluetooth LE и Wi-Fi Direct).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="security" aria-labelledby="security-title">
+      <div class="wrap">
+        <p class="label">02</p>
+        <h2 id="security-title">Защита</h2>
+        <p class="sub">МЫС-Crypto в режиме P2P — только проверенные примитивы.</p>
+        <dl class="specs">
+          <div><dt>CPace</dt><dd>PAKE на ristretto255: общий ключ из фразы, защита от MITM</dd></div>
+          <div><dt>Double Ratchet</dt><dd>Новый ключ на каждое сообщение, forward secrecy</dd></div>
+          <div><dt>ChaCha20-Poly1305</dt><dd>Аутентифицированное шифрование (AEAD)</dd></div>
+          <div><dt>X25519 · HKDF-SHA256 · Argon2id</dt><dd>Обмен ключами, вывод ключей, хеширование паролей</dd></div>
+          <div><dt>МЫС-transform</dt><dd>Обратимый слой поверх AEAD, не ослабляет защиту</dd></div>
+          <div><dt>SQLCipher</dt><dd>Локальная история в зашифрованной БД под мастер-паролем</dd></div>
+          <div><dt>Android</dt><dd>Вход по отпечатку, запрет скриншотов, уведомления без текста</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <p class="label">03</p>
+        <h2 id="download-title">Скачать</h2>
+        <div class="grid grid--4">
+          <a class="card card--link" href="https://github.com/terrentii/vsc_desktop/releases/latest">
+            <span class="label">AppImage</span>
+            <span class="card__title">Linux</span>
+            <span class="card__more">Релизы&nbsp;→</span>
+          </a>
+          <a class="card card--link" href="https://github.com/terrentii/vsc_desktop/releases/latest">
+            <span class="label">Установщик</span>
+            <span class="card__title">Windows</span>
+            <span class="card__more">Релизы&nbsp;→</span>
+          </a>
+          <a class="card card--link" href="https://github.com/terrentii/vsc_desktop/releases/latest">
+            <span class="label">Приложение</span>
+            <span class="card__title">macOS</span>
+            <span class="card__more">Релизы&nbsp;→</span>
+          </a>
+          <a class="card card--link" href="https://github.com/terrentii/vsc_mobile/releases/latest">
+            <span class="label">APK</span>
+            <span class="card__title">Android</span>
+            <span class="card__more">Релизы&nbsp;→</span>
+          </a>
+        </div>
+        <p class="note">Без установки — веб-версия на <a href="https://soufos.ru">soufos.ru</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="code" aria-labelledby="code-title">
+      <div class="wrap">
+        <p class="label">04</p>
+        <h2 id="code-title">Код</h2>
+        <ul class="repos">
+          <li><a href="https://github.com/terrentii/vsc_web"><span class="label">Веб и сервер</span><span class="mono">terrentii/vsc_web</span></a></li>
+          <li><a href="https://github.com/terrentii/vsc_desktop"><span class="label">Десктоп</span><span class="mono">terrentii/vsc_desktop</span></a></li>
+          <li><a href="https://github.com/terrentii/vsc_mobile"><span class="label">Android</span><span class="mono">terrentii/vsc_mobile</span></a></li>
+        </ul>
+        <p class="note"><a href="https://github.com/terrentii/vsc_web/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a>: изучать, изменять и форкать можно в некоммерческих целях с указанием автора (terrentii). Коммерческое использование запрещено.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>МЫС · terrentii</span>
+      <span>2026</span>
+      <a href="https://soufos.ru">soufos.ru</a>
+    </div>
+  </footer>
+</body>
+</html>
